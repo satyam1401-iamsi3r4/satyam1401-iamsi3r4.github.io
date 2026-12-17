@@ -327,7 +327,7 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 <style>
 #contact{position:relative;background:var(--bone);color:var(--ink);padding:clamp(96px,16vh,180px) 0 32px;overflow:hidden}
 #contact .k{font-size:15px;color:#55554f;margin:0 0 20px}
-#contact h2{font-size:clamp(64px,13.5vw,250px)}
+#contact h2{font-size:clamp(44px,13.5vw,250px)}
 #contact h2 .serif{font-size:.82em;color:var(--cob)}
 #contact .ph{display:inline-block;vertical-align:middle;width:1.35em;height:.78em;margin:0 .08em .12em;border-radius:99px;background:#0a0a0a url(me.webp) 50% 22%/cover;filter:contrast(1.05)}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-top:clamp(32px,6vh,64px)}
@@ -595,7 +595,7 @@ mm.add('(max-width:800px)',()=>{cards.forEach((c,i)=>{const v=c.querySelector('.
    .from(inner,{scale:1.25,y:40,duration:1.4,ease:'expo.out'},0)
    .from(h,{x:-40,opacity:0,duration:.9,ease:'expo.out'},.25).from(rest,{y:24,opacity:0,duration:.8,ease:'expo.out',stagger:.07},.35);
  if(inner)G.to(inner,{y:-30,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}})});
- G.utils.toArray('.tl .r').forEach((r,i)=>G.from(r,{x:i%2?60:-60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 88%'}}));
+ G.utils.toArray('.tl .r').forEach((r,i)=>G.fromTo(r,{x:i%2?60:-60,opacity:0},{x:0,opacity:1,duration:1,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 92%'}}));
  G.utils.toArray('#nums .g>div').forEach((d,i)=>G.from(d,{y:50,opacity:0,scale:.9,duration:1,ease:'back.out(1.6)',delay:(i%2)*.12,scrollTrigger:{trigger:d,start:'top 90%'}}));
 });
 
@@ -617,7 +617,7 @@ let vel=0;ST.create({onUpdate:s=>vel=s.getVelocity()});
 G.ticker.add((t,dt)=>{const boost=1+Math.min(6,Math.abs(vel)/400);vel*=.92;mq.forEach(m=>{m.x+=m.dir*dt*.0016*boost*(RM?0:1);if(m.x<=-50)m.x+=50;if(m.x>=0)m.x-=50;m.el.style.transform=`translateX(${m.x}%)`})});
 
 /* timeline rows */
-G.from('.tl .r',{y:60,opacity:0,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.tl',start:'top 85%'}});
+mm.add('(min-width:801px)',()=>{G.fromTo('.tl .r',{y:60,opacity:0},{y:0,opacity:1,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.tl',start:'top 85%'}})});
 /* footer giant word */
 G.from('.big',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.big',start:'top bottom',end:'bottom bottom',scrub:true}});
 
