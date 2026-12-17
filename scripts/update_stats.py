@@ -14,25 +14,21 @@ def get(url, headers=None):
 stats = {'updated': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
          'github': old.get('github'), 'campaign': old.get('campaign')}
 
-# latest public push event
+# latest commit: most recently pushed public repo, skipping the site's own bots
+BOTS = {'stats-bot', 'resume-bot'}
 try:
     h = {'Accept': 'application/vnd.github+json'}
     if os.environ.get('GITHUB_TOKEN'):
         h['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    events = json.loads(get(f'https://api.github.com/users/{USER}/events/public?per_page=50', h))
-    for e in events:
-        if e.get('type') != 'PushEvent':
+    repos = json.loads(get(f'https://api.github.com/users/{USER}/repos?sort=pushed&per_page=5', h))
+    for r in repos:
+        if r.get('fork'):
             continue
-        pl = e.get('payload', {})
-        commits = pl.get('commits') or []
-        if commits:
-            msg = commits[-1]['message']
-        elif pl.get('head'):  # newer event payloads omit commits; look the head commit up
-            msg = json.loads(get(f"https://api.github.com/repos/{e['repo']['name']}/commits/{pl['head']}", h))['commit']['message']
-        else:
-            continue
-        stats['github'] = {'repo': e['repo']['name'].split('/')[-1], 'message': msg.splitlines()[0][:90], 'date': e['created_at']}
-        break
+        commits = json.loads(get(f"https://api.github.com/repos/{r['full_name']}/commits?per_page=10", h))
+        c = next((c for c in commits if c['commit']['author']['name'] not in BOTS), None)
+        if c:
+            stats['github'] = {'repo': r['name'], 'message': c['commit']['message'].splitlines()[0][:90], 'date': c['commit']['author']['date']}
+            break
 except Exception as ex:
     print('github: kept old value', ex)
 
