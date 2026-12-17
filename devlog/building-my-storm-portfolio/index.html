@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building my storm portfolio — Satyam Kumar</title>
+<meta name="description" content="How I built a thunderstorm-themed portfolio: WebGL lightning, synthesised thunder, scroll animation and a terminal — all on free hosting.">
+<meta property="og:title" content="Building my storm portfolio"><meta property="og:description" content="WebGL lightning, synthesised thunder, scroll animation and a terminal — all on free hosting."><meta property="og:image" content="https://satyam1401-iamsi3r4.github.io/og.jpg"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://satyam1401-iamsi3r4.github.io/devlog/building-my-storm-portfolio/">
+<link rel="icon" href="../../icon.png"><meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<header><a class="mk" href="../../">SK</a><a href="../">← All posts</a></header>
+<main>
+<p class="meta">18 December 2026 · 4 min read</p>
+<h1>Building my storm portfolio</h1>
+<p>Most of what I build lives inside The Community Library Project: an attendance app staff open every morning, a donation platform, a library catalogue I moved by hand. None of it looks like a portfolio. So when I sat down to make one, I set myself a rule: it had to feel like an experience, not a list.</p>
+<blockquote>Your portfolio shouldn't just show your work. It should be part of the work.</blockquote>
+<h2>Why a storm</h2>
+<p>I wanted one idea that runs from the first second to the footer. A thunderstorm does that: rain and flicker while the page loads, a lightning strike that reveals my name, and a storm cloud that keeps crackling in the hero. Section changes get a faint flash. It's one theme, not ten effects.</p>
+<h2>How it works</h2>
+<p><b>The cloud</b> is about 16,000 particles in a Three.js shader. Simplex noise makes it breathe, and a flash uniform lights every particle at once when lightning strikes. The bolts themselves are drawn on a 2D canvas with midpoint displacement: split a line, nudge the middle, repeat, and branch now and then.</p>
+<p><b>The thunder</b> isn't a sound file. It's brown noise run through a low-pass filter that sweeps down from about 1.4 kHz to 90 Hz over three seconds, with a short high-passed crack on big strikes, all in the Web Audio API. Each rumble arrives a fraction of a second after the flash, like real thunder.</p>
+<p><b>The weather is real.</b> The site checks New Delhi's current weather (Open-Meteo, no API key) and sets the storm's intensity: clear nights get a light drizzle, real rain in Delhi gets a proper storm.</p>
+<p><b>Scrolling</b> runs on GSAP ScrollTrigger and Lenis: the work section pins and slides sideways, cards curve in 3D as they pass the centre, and headings decode like a cipher.</p>
+<h2>Small things I'm proud of</h2>
+<p>Press <code>~</code> anywhere and a terminal opens. Recruiters can type <code>projects</code>, <code>open 3</code> or <code>sudo hire satyam</code>. Every project also has its own link and share card, so I can send someone straight to the case study that matters to them.</p>
+<h2>Hosting for ₹0</h2>
+<p>It's a static site on GitHub Pages. A GitHub Action refreshes live stats every day (my latest commit and the Sikanderpur campaign total), and another rebuilds my résumé PDF whenever I update it. No server, no bill.</p>
+<h2>What's next</h2>
+<p>Click-to-strike lightning, an "Ask Satyam" assistant that answers from my real projects, and a custom domain. If you want something like this for your organisation, <a href="../../#contact">say hello</a>.</p>
+</main>
+<footer>© 2026 Satyam Kumar · <a href="../../">Back to the portfolio</a></footer>
+</body></html>

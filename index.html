@@ -13,6 +13,9 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="canonical" href="https://satyam1401-iamsi3r4.github.io/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -108,12 +111,12 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 @media(max-width:900px){nav .tm,nav .sl{display:none}}
 @media(max-width:720px){nav ul{display:none}}
 </style>
-<nav><a href="#top" class="mk" data-mag>SK</a><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#path">About</a></li><li><a href="#contact">Contact</a></li></ul><div class="nr"><button type="button" id="snd" aria-pressed="false" aria-label="Storm sound" data-mag><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound off</span></button><button type="button" id="trm" aria-label="Open terminal (press ~)" data-mag>&gt;_</button><a class="cvb" href="Satyam_Kumar_Resume.pdf" target="_blank" rel="noopener" data-mag>CV ↗</a><span class="tm">New Delhi <span id="clk">--:--</span></span></div></nav>
+<nav><a href="#top" class="mk" data-mag>SK</a><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#path">About</a></li><li><a href="#contact">Contact</a></li><li><a href="devlog/" class="ext">Devlog</a></li></ul><div class="nr"><button type="button" id="snd" aria-pressed="false" aria-label="Storm sound" data-mag><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound off</span></button><button type="button" id="trm" aria-label="Open terminal (press ~)" data-mag>&gt;_</button><a class="cvb" href="Satyam_Kumar_Resume.pdf" target="_blank" rel="noopener" data-mag>CV ↗</a><span class="tm">New Delhi <span id="clk">--:--</span></span></div></nav>
 
 <!-- Hero -->
 <style>
 #top{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(120% 80% at 50% 45%,#141428 0%,var(--blk) 60%)}
-#gl,#hb{position:absolute;inset:0;width:100%;height:100%;display:block}#hb{pointer-events:none;mix-blend-mode:screen}
+#gl,#hb,#rn{position:absolute;inset:0;width:100%;height:100%;display:block}#hb{pointer-events:none;mix-blend-mode:screen}
 #fl{position:fixed;inset:0;z-index:89;pointer-events:none;background:#dfe5ff;opacity:0}
 .hero{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(24px,5vh,56px);pointer-events:none}
 .hero h1{font-size:clamp(84px,min(21vw,30vh),360px);line-height:.8}
@@ -121,6 +124,7 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 .hero .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:clamp(16px,3vh,32px) 0 0;flex-wrap:wrap}
 .hero .meta p{margin:0;max-width:420px;font-size:clamp(16px,1.4vw,19px);line-height:1.4}
 .hero .meta p b{color:#fff}
+.wx{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#c9cfff;border:1px solid #ffffff22;border-radius:99px;padding:8px 14px;pointer-events:auto}.wx i{width:7px;height:7px;border-radius:50%;background:#9fb0ff;box-shadow:0 0 10px #9fb0ff}.wx[hidden]{display:none}
 .hint{font-size:14px;color:var(--dim)}.hint kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid #ffffff44;border-radius:5px;padding:1px 7px;color:#fff}@media(pointer:coarse){.hint{display:none}}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;border:1px solid #ffffff33;border-radius:99px;padding:10px 16px;pointer-events:auto}
 .tag i{width:8px;height:8px;border-radius:50%;background:#3dff8a;box-shadow:0 0 12px #3dff8a;animation:pl 1.6s infinite}
@@ -129,12 +133,12 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 @media(max-width:720px){#top .sc{display:none}}
 </style>
 <header id="top">
- <canvas id="gl" aria-hidden="true"></canvas><canvas id="hb" aria-hidden="true"></canvas>
+ <canvas id="gl" aria-hidden="true"></canvas><canvas id="hb" aria-hidden="true"></canvas><canvas id="rn" aria-hidden="true"></canvas>
  <div class="hero">
   <h1 class="split"><span class="ln">Satyam</span><span class="ln r">Kumar</span></h1>
   <div class="meta">
    <p>Full-stack developer &amp; technical lead at <b>The Community Library Project</b>, building the systems behind free libraries for <b>11,600+ members</b> in New Delhi.</p>
-   <span class="hint">Press <kbd>~</kbd> to open my terminal</span><span class="tag"><i></i>Open to freelance &amp; internships</span>
+   <span class="wx" id="wx" hidden><i></i><span id="wxT"></span></span><span class="hint">Press <kbd>~</kbd> to open my terminal</span><span class="tag"><i></i>Open to freelance &amp; internships</span>
   </div>
  </div>
  <span class="sc">Scroll to explore ↓</span>
@@ -249,12 +253,13 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 <!-- Numbers -->
 <style>
 #nums{background:var(--cob);color:#fff;padding:clamp(72px,12vh,140px) 0}
+#nums .tick{display:flex;align-items:center;gap:10px;margin:0 0 40px;font-size:15px;color:#e4e7ff;border-bottom:1px solid #ffffff44;padding-bottom:16px}#nums .tick[hidden]{display:none}#nums .tick i{flex:none;width:8px;height:8px;border-radius:50%;background:#3dff8a;box-shadow:0 0 10px #3dff8a;animation:pl 1.6s infinite}#nums .tick b{color:#fff}
 #nums .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 #nums .n{font-weight:900;font-stretch:62%;font-size:clamp(46px,7vw,124px);line-height:.85;font-variant-numeric:tabular-nums}
 #nums p{margin:12px 0 0;font-size:16px;color:#dfe2ff;border-top:1px solid #ffffff55;padding-top:12px}
 @media(max-width:800px){#nums .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section id="nums"><div class="wrap g">
+<section id="nums"><div class="wrap"><p class="tick" id="tick" hidden><i></i><span id="tickT"></span></p></div><div class="wrap g">
  <div><div class="n" data-to="11600" data-suf="+">11,600+</div><p>Library members served by the systems I run</p></div>
  <div><div class="n" data-to="40000" data-suf="+">40,000+</div><p>Books managed in our self-hosted Koha catalogue</p></div>
  <div><div class="n" data-to="3">3</div><p>Library branches — Khirki, South Ex and Sikanderpur</p></div>
@@ -323,6 +328,18 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 .orb{width:clamp(150px,16vw,210px);aspect-ratio:1;border-radius:50%;background:var(--cob);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;line-height:1.2;transition:background .4s}
 .orb:hover{background:var(--ink)}
 .orb span{pointer-events:none}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;margin-top:56px}
+.cr{display:flex;flex-direction:column;gap:8px}.cr.w{grid-column:1/-1}
+.cr label{font-size:14px;font-weight:600;color:#33332f}
+.cr input,.cr textarea{font:17px/1.5 var(--d);color:var(--ink);background:transparent;border:0;border-bottom:2px solid #0a0a0a44;padding:10px 0;resize:vertical;border-radius:0;transition:border-color .3s}
+.cr input:focus,.cr textarea:focus{outline:0;border-color:var(--cob)}
+.cs{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cfb{background:var(--ink);color:var(--bone);border:0;border-radius:99px;padding:16px 30px;font:700 16px var(--d);cursor:pointer;min-height:48px;transition:background .3s,transform .3s}.cfb:hover{background:var(--cob)}.cfb:disabled{opacity:.6;cursor:wait}
+.cfb:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+#cfS{margin:0;font-size:15px;color:#33332f}#cfS.ok{color:#0f7a3d;font-weight:600}#cfS.er{color:#b3261e}
+.or{margin:48px 0 0;font-size:14px;color:#55554f}
+.or+.mail{margin-top:12px}
+@media(max-width:700px){.cf{grid-template-columns:1fr}}
 .mail{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;margin-top:56px;padding:22px 0;background:none;border:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
 .mail .ma{font-weight:800;font-stretch:80%;font-size:clamp(26px,5.2vw,84px);letter-spacing:-.02em;line-height:1;overflow-wrap:anywhere;transition:color .3s}
 .mail .mc{flex:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);border-radius:99px;padding:10px 18px;transition:background .3s,color .3s}
@@ -342,6 +359,13 @@ footer a{color:var(--ink);font-weight:600}
   <p>Freelance projects, internships, or a nonprofit that needs its tech sorted — I'd love to hear what you're working on.</p>
   <a class="orb" data-mag data-cur="Say hi" href="https://www.linkedin.com/in/satyamkumar1401" target="_blank" rel="noopener"><span>Start a<br>conversation ↗</span></a>
  </div>
+ <form class="cf" id="cf" novalidate>
+  <div class="cr"><label for="cfN">Your name</label><input id="cfN" name="name" autocomplete="name" required></div>
+  <div class="cr"><label for="cfE">Your email</label><input id="cfE" name="email" type="email" autocomplete="email" required></div>
+  <div class="cr w"><label for="cfM">What are you building?</label><textarea id="cfM" name="message" rows="4" required></textarea></div>
+  <div class="cs"><button type="submit" class="cfb" id="cfB">Send message ↗</button><p id="cfS" role="status" aria-live="polite"></p></div>
+ </form>
+ <p class="or">or email me directly</p>
  <button type="button" class="mail" id="mail" data-cur="Copy" aria-label="Copy email address satyamkr.1401@gmail.com"><span class="ma">satyamkr.1401@gmail.com</span><span class="mc">Copy</span></button>
  <div class="links">
   <a href="mailto:satyamkr.1401@gmail.com">Email me ↗</a>
@@ -595,14 +619,14 @@ const fill=i=>{const p=P[i],d=CS[p.n]||{};ci=i;$('#csT').textContent=p.n;$('#csY
  G.fromTo('#csV .vis',{scale:.92,opacity:0},{scale:1,opacity:1,duration:1.1,ease:'expo.out'});
  scrText($('#csT'),p.n);const pv=P[(i-1+P.length)%P.length].n,nx=P[(i+1)%P.length].n;scrText($('#csPN'),pv);scrText($('#csNN'),nx);$('#csPrev').setAttribute('aria-label','Previous project: '+pv);$('#csNext').setAttribute('aria-label','Next project: '+nx);};
 const rectClip=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round 18px)`};
-const openCS=i=>{lastCard=cards[i];lenis?.stop();cs.hidden=false;document.body.style.overflow='hidden';
+const openCS=i=>{try{history.replaceState(null,'','#'+P[i].n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))}catch(_){}lastCard=cards[i];lenis?.stop();cs.hidden=false;document.body.style.overflow='hidden';
  G.fromTo(cs,{clipPath:rectClip(lastCard.querySelector('.vis'))},{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:1.05,ease:'expo.inOut'});zap();fill(i);$('#csX').focus({preventScroll:true})};
-const closeCS=()=>{if(cs.hidden)return;G.to(cs,{clipPath:rectClip(lastCard.querySelector('.vis')),duration:.85,ease:'expo.inOut',onComplete:()=>{cs.hidden=true;document.body.style.overflow='';lenis?.start();lastCard.focus({preventScroll:true})}})};
+const closeCS=()=>{if(cs.hidden)return;try{history.replaceState(null,'',location.pathname)}catch(_){}G.to(cs,{clipPath:rectClip(lastCard.querySelector('.vis')),duration:.85,ease:'expo.inOut',onComplete:()=>{cs.hidden=true;document.body.style.overflow='';lenis?.start();lastCard.focus({preventScroll:true})}})};
 cards.forEach((c,i)=>{c.addEventListener('click',()=>openCS(i));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCS(i)}})});
 $('#csX').addEventListener('click',closeCS);
 ['csPrev','csNext'].forEach(id=>{const b=$('#'+id);b.addEventListener('pointerenter',()=>scrText(b.querySelector('.nn'),b.querySelector('.nn').dataset.t))});
-$('#csNext').addEventListener('click',()=>{lastCard=cards[(ci+1)%P.length];fill((ci+1)%P.length)});
-$('#csPrev').addEventListener('click',()=>{lastCard=cards[(ci-1+P.length)%P.length];fill((ci-1+P.length)%P.length)});
+$('#csNext').addEventListener('click',()=>{const j=(ci+1)%P.length;lastCard=cards[j];fill(j);try{history.replaceState(null,'','#'+slug(P[j].n))}catch(_){}});
+$('#csPrev').addEventListener('click',()=>{const j=(ci-1+P.length)%P.length;lastCard=cards[j];fill(j);try{history.replaceState(null,'','#'+slug(P[j].n))}catch(_){}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!term.hidden)closeTerm();else closeCS()}});
 
 /* toast + copy email */
@@ -672,7 +696,50 @@ $('#tf').addEventListener('submit',e=>{e.preventDefault();run(tin.value);tin.val
 tin.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();if(hi>0)tin.value=hist[--hi]}else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||''}else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(CMDS).concat('open').filter(k=>k.startsWith(tin.value.trim()));if(m.length===1)tin.value=m[0]+' ';else if(m.length)line(m.join('  '),'d')}else if(e.key==='Escape'){e.stopPropagation();closeTerm()}});
 addEventListener('keydown',e=>{const tg=e.target;if(tg.matches?.('input,textarea')||!cs.hidden)return;if(e.key==='~'||e.key==='`'){e.preventDefault();term.hidden?openTerm():closeTerm()}});
 
+/* real New Delhi weather drives the storm (Open-Meteo, no key) */
+const WX={0:['Clear',0],1:['Mostly clear',0],2:['Partly cloudy',1],3:['Overcast',1],45:['Fog',1],48:['Fog',1],51:['Drizzle',2],53:['Drizzle',2],55:['Drizzle',2],56:['Freezing drizzle',2],57:['Freezing drizzle',2],61:['Light rain',2],63:['Rain',3],65:['Heavy rain',3],66:['Freezing rain',3],67:['Freezing rain',3],71:['Snow',2],73:['Snow',2],75:['Snow',2],80:['Showers',2],81:['Showers',3],82:['Violent showers',3],95:['Thunderstorm',3],96:['Thunderstorm',3],99:['Thunderstorm',3]};
+window.__lvl=2;
+fetch('https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&current=temperature_2m,weather_code,is_day&timezone=Asia%2FKolkata').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ const c=d.current,w=WX[c.weather_code]||['Unsettled',2];window.__lvl=w[1];
+ $('#wxT').textContent=`New Delhi now · ${Math.round(c.temperature_2m)}°C · ${w[0]}${c.is_day?'':', night'}`;$('#wx').hidden=false;
+}).catch(()=>{});
+/* hero rain layer, density follows the weather */
+{const rn=$('#rn'),rx=rn.getContext('2d');let drops=[],vis2=true;
+ const fit=()=>{const D=Math.min(devicePixelRatio,2);rn.width=rn.clientWidth*D;rn.height=rn.clientHeight*D;rx.setTransform(D,0,0,D,0,0)};new ResizeObserver(fit).observe(rn);fit();
+ new IntersectionObserver(([e])=>vis2=e.isIntersecting).observe(rn);
+ const mk=()=>({x:Math.random()*1.2-.1,y:Math.random(),l:.015+Math.random()*.04,v:.6+Math.random()*.8,a:.05+Math.random()*.18});
+ const loop=()=>{requestAnimationFrame(loop);if(!vis2||RM)return;const want=[45,110,260,480][window.__lvl??2];while(drops.length<want)drops.push(mk());if(drops.length>want)drops.length=want;
+  const W=rn.clientWidth,H=rn.clientHeight;rx.clearRect(0,0,W,H);rx.lineWidth=1;rx.lineCap='round';
+  drops.forEach(r=>{r.y+=r.v*.016;r.x+=r.v*.003;if(r.y>1.05){Object.assign(r,mk(),{y:-.08})}rx.strokeStyle=`rgba(190,205,255,${r.a})`;rx.beginPath();rx.moveTo(r.x*W,r.y*H);rx.lineTo((r.x+r.l*.18)*W,(r.y+r.l)*H);rx.stroke()})};loop()}
+
+/* live stats written daily by a GitHub Action */
+const ago=t=>{const m=(Date.now()-new Date(t))/6e4;return m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+fetch('data/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(st=>{
+ const g=st.github;if(g&&g.repo){const t=$('#tickT');t.textContent='';const b=document.createElement('b');b.textContent=g.repo;t.append('Currently building: ',b,` — “${g.message}” · ${ago(g.date)}`);$('#tick').hidden=false}
+ const c=st.campaign;if(c&&c.raised){const k=CS['Save Sikanderpur Appeal'];if(k)k.r=`₹${c.raised} raised from ${c.donors} donors of the ₹${c.goal} goal (updated ${new Date(st.updated).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}).`}
+}).catch(()=>{});
+
+/* contact form → email via FormSubmit (no backend needed) */
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#cfS'),b=$('#cfB');st.className='';
+ const n=$('#cfN').value.trim(),em=$('#cfE').value.trim(),m=$('#cfM').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(em)||!m){st.className='er';st.textContent='Please fill in your name, a valid email and a message.';return}
+ b.disabled=true;st.textContent='Sending…';
+ try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'Portfolio message from '+n,_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+  st.className='ok';st.textContent='Message sent — I\'ll reply soon. ⚡';f.reset();window.__flash?.(true)}
+ catch(_){st.className='er';st.textContent='Couldn\'t send right now — please email '+EMAIL+' instead.'}
+ b.disabled=false});
+
+/* deep links: /#tclpattend opens that case study */
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fromHash=()=>{const h=location.hash.slice(1);const i=P.findIndex(p=>slug(p.n)===h);if(i>=0){cards[i].scrollIntoView?.();openCS(i)}};
+window.__pre.then(()=>setTimeout(fromHash,1400));addEventListener('hashchange',fromHash);
+
+/* installable app */
+if('serviceWorker' in navigator&&/(github\.io|is-a\.dev)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* cursor + magnetic */
+
 
 const cur=$('#cur');
 if(matchMedia('(pointer:fine)').matches){
@@ -721,7 +788,7 @@ if(window.THREE&&cv){
  window.__flash=strike;
  let nx=performance.now()/1000+4;let pm=0,px=0,py=0;addEventListener('pointermove',e=>{pm+=Math.hypot(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY});
  const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const now=performance.now()/1000;
-  if(!RM&&now>nx){strike();nx=now+3.5+Math.random()*5}
+  if(!RM&&now>nx){const L=window.__lvl??2;if(L>0||Math.random()<.35)strike();nx=now+[11,7,4.5,2.4][L]+Math.random()*[8,6,4,2.5][L]}
   if(!RM&&pm>900){strike();pm=0}pm*=.96;
   const d=now-fT;const f=d<0||d>1.2?0:Math.min(1,Math.exp(-d*7)+(d>.12?.6*Math.exp(-(d-.12)*10):0));U.uF.value=f;
   hx.clearRect(0,0,hb.clientWidth,hb.clientHeight);if(fB&&f>.03)window.__drawBolt(hx,fB,f,'150,170,255');
