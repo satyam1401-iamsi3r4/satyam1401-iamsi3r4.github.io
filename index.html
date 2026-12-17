@@ -574,7 +574,7 @@ G.fromTo('.me img',{yPercent:-12,scale:1.15},{yPercent:0,scale:1,ease:'none',scr
 G.from('#contact .ph',{width:0,margin:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'#contact h2',start:'top 75%'}});
 /* manifesto word scrub */
 const man=$('#man');const wr=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(' ');return}const s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s)});c.replaceWith(f)}else if(c.classList.contains('serif')){c.classList.add('w')}})};wr(man);
-G.fromTo('#man .w,#man .chip',{opacity:.1},{opacity:1,ease:'none',stagger:.05,scrollTrigger:{trigger:man,start:'top 75%',end:'bottom 45%',scrub:true}});
+G.fromTo('#man .w,#man .chip',{opacity:.18},{opacity:1,ease:'none',stagger:.05,scrollTrigger:{trigger:man,start:()=>innerWidth<801?'top 92%':'top 75%',end:()=>innerWidth<801?'top 30%':'bottom 45%',scrub:innerWidth<801?.4:true,invalidateOnRefresh:true}});
 G.from('#man .chip',{width:0,marginRight:0,duration:1,ease:'expo.out',stagger:.15,scrollTrigger:{trigger:man,start:'top 70%'}});
 
 /* work: horizontal pinned scroll with curved cards */
