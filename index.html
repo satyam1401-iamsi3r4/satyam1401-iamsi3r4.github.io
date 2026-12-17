@@ -719,13 +719,14 @@ fetch('data/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject
  const c=st.campaign;if(c&&c.raised){const k=CS['Save Sikanderpur Appeal'];if(k)k.r=`₹${c.raised} raised from ${c.donors} donors of the ₹${c.goal} goal (updated ${new Date(st.updated).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}).`}
 }).catch(()=>{});
 
-/* contact form → email via FormSubmit (no backend needed) */
+/* contact form → email via Web3Forms (no backend needed; the access key is public by design) */
+const W3F='a2711a0e-1415-4426-9fad-e81d3274d15a';
 $('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=$('#cfS'),b=$('#cfB');st.className='';
  const n=$('#cfN').value.trim(),em=$('#cfE').value.trim(),m=$('#cfM').value.trim();
  if(!n||!/^\S+@\S+\.\S+$/.test(em)||!m){st.className='er';st.textContent='Please fill in your name, a valid email and a message.';return}
  b.disabled=true;st.textContent='Sending…';
- try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'Portfolio message from '+n,_template:'table',_captcha:'false'})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw 0;
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F,name:n,email:em,message:m,subject:'Portfolio message from '+n,from_name:'Satyam Kumar — Portfolio',replyto:em})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
   st.className='ok';st.textContent='Message sent — I\'ll reply soon. ⚡';f.reset();window.__flash?.(true)}
  catch(_){st.className='er';st.textContent='Couldn\'t send right now — please email '+EMAIL+' instead.'}
  b.disabled=false});
