@@ -110,8 +110,14 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 @keyframes eq{0%,100%{height:3px}50%{height:14px}}
 @media(max-width:900px){nav .tm,nav .sl{display:none}}
 @media(max-width:720px){nav ul{display:none}}
+#mb{display:none;font-weight:600;border:1px solid #fff;border-radius:99px;padding:6px 14px;min-height:36px}
+@media(max-width:720px){#mb{display:inline-flex}nav .cvb{display:none}}
+#mm{position:fixed;inset:0;z-index:84;background:var(--cob);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:80px var(--pad) 40px;clip-path:circle(0% at 92% 4%);visibility:hidden}
+#mm a,#mm button{display:block;overflow:hidden;color:#fff;background:none;border:0;padding:0;text-align:left;font:900 clamp(52px,16vw,96px)/.95 var(--d);font-stretch:62%;text-transform:uppercase;cursor:pointer}
+#mm a span,#mm button span{display:inline-block}
+#mm .ms{display:flex;gap:18px;margin-top:28px;font-size:15px;font-weight:600}#mm .ms a{font:600 15px var(--d);text-transform:none;border-bottom:1px solid #ffffff88}
 </style>
-<nav><a href="#top" class="mk" data-mag>SK</a><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#path">About</a></li><li><a href="#contact">Contact</a></li><li><a href="devlog/" class="ext">Devlog</a></li></ul><div class="nr"><button type="button" id="snd" aria-pressed="false" aria-label="Storm sound" data-mag><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound off</span></button><button type="button" id="trm" aria-label="Open terminal (press ~)" data-mag>&gt;_</button><a class="cvb" href="Satyam_Kumar_Resume.pdf" target="_blank" rel="noopener" data-mag>CV ↗</a><span class="tm">New Delhi <span id="clk">--:--</span></span></div></nav>
+<nav><a href="#top" class="mk" data-mag>SK</a><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#path">About</a></li><li><a href="#contact">Contact</a></li><li><a href="devlog/" class="ext">Devlog</a></li></ul><div class="nr"><button type="button" id="snd" aria-pressed="false" aria-label="Storm sound" data-mag><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sl">Sound off</span></button><button type="button" id="mb" aria-expanded="false" aria-controls="mm">Menu</button><button type="button" id="trm" aria-label="Open terminal (press ~)" data-mag>&gt;_</button><a class="cvb" href="Satyam_Kumar_Resume.pdf" target="_blank" rel="noopener" data-mag>CV ↗</a><span class="tm">New Delhi <span id="clk">--:--</span></span></div></nav>
 
 <!-- Hero -->
 <style>
@@ -125,6 +131,7 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 .hero .meta p{margin:0;max-width:420px;font-size:clamp(16px,1.4vw,19px);line-height:1.4}
 .hero .meta p b{color:#fff}
 .wx{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#c9cfff;border:1px solid #ffffff22;border-radius:99px;padding:8px 14px;pointer-events:auto}.wx i{width:7px;height:7px;border-radius:50%;background:#9fb0ff;box-shadow:0 0 10px #9fb0ff}.wx[hidden]{display:none}
+.thint{display:none;font-size:14px;color:#c9cfff}@media(pointer:coarse){.thint{display:inline}}
 .hint{font-size:14px;color:var(--dim)}.hint kbd{font:600 13px ui-monospace,Menlo,monospace;border:1px solid #ffffff44;border-radius:5px;padding:1px 7px;color:#fff}@media(pointer:coarse){.hint{display:none}}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;border:1px solid #ffffff33;border-radius:99px;padding:10px 16px;pointer-events:auto}
 .tag i{width:8px;height:8px;border-radius:50%;background:#3dff8a;box-shadow:0 0 12px #3dff8a;animation:pl 1.6s infinite}
@@ -138,7 +145,7 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
   <h1 class="split"><span class="ln">Satyam</span><span class="ln r">Kumar</span></h1>
   <div class="meta">
    <p>Full-stack developer &amp; technical lead at <b>The Community Library Project</b>, building the systems behind free libraries for <b>11,600+ members</b> in New Delhi.</p>
-   <span class="wx" id="wx" hidden><i></i><span id="wxT"></span></span><span class="hint">Press <kbd>~</kbd> to open my terminal</span><span class="tag"><i></i>Open to freelance &amp; internships</span>
+   <span class="wx" id="wx" hidden><i></i><span id="wxT"></span></span><span class="hint">Press <kbd>~</kbd> to open my terminal</span><span class="thint">Tap the sky to strike lightning ⚡</span><span class="tag"><i></i>Open to freelance &amp; internships</span>
   </div>
  </div>
  <span class="sc">Scroll to explore ↓</span>
@@ -276,7 +283,7 @@ nav button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;pa
 .svc p{margin:0;font-size:17px;color:#33332f;max-width:46ch}
 .svc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .svc ul li::before{content:"→ ";color:var(--cob)}
-@media(max-width:800px){.svc{grid-template-columns:1fr;gap:16px;position:relative;top:0}}
+@media(max-width:800px){.svc{grid-template-columns:1fr;gap:14px;top:calc(64px + var(--i)*14px);padding:22px 0 28px}}
 </style>
 <section id="services"><div class="wrap">
  <h2 class="split"><span class="ln">Services</span></h2>
@@ -377,6 +384,7 @@ footer a{color:var(--ink);font-weight:600}
  <div class="big" aria-hidden="true">Satyam</div>
 </div></section>
 
+<div id="mm" role="dialog" aria-label="Menu" aria-hidden="true"><a href="#work"><span>Work</span></a><a href="#services"><span>Services</span></a><a href="#path"><span>About</span></a><a href="#contact"><span>Contact</span></a><a href="devlog/" class="ext"><span>Devlog</span></a><button type="button" id="mmT"><span>Terminal</span></button><div class="ms"><a href="Satyam_Kumar_Resume.pdf" target="_blank" rel="noopener">CV ↗</a><a href="https://www.linkedin.com/in/satyamkumar1401" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/satyam1401-iamsi3r4" target="_blank" rel="noopener">GitHub ↗</a></div></div>
 <!-- Terminal -->
 <style>
 #term{position:fixed;left:var(--pad);right:var(--pad);bottom:16px;z-index:86;max-width:860px;margin:0 auto;height:min(60vh,520px);display:flex;flex-direction:column;background:rgba(7,9,16,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff22;border-radius:14px;box-shadow:0 40px 120px -20px #000,0 0 0 1px #2b3bff33;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d6dbff;overflow:hidden}
@@ -581,7 +589,15 @@ mm.add('(min-width:801px)',()=>{
  cards.forEach(c=>{const v=c.querySelector('.vis>*:not(.br)');if(v)G.from(v,{scale:.8,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 95%'}})});
  return()=>{G.set(cards,{clearProps:'transform'});G.set(track,{clearProps:'transform'})};
 });
-mm.add('(max-width:800px)',()=>{cards.forEach(c=>G.from(c,{y:80,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 88%'}}))});
+mm.add('(max-width:800px)',()=>{cards.forEach((c,i)=>{const v=c.querySelector('.vis'),inner=v.firstElementChild,h=c.querySelector('h3'),rest=c.querySelectorAll('.t .y,p,.pills,.op');
+ const tl=G.timeline({scrollTrigger:{trigger:c,start:'top 85%',onEnter:()=>{scrText(h);window.__ripple?.(c)}}});
+ tl.fromTo(v,{clipPath:'inset(100% 0% 0% 0% round 18px)',rotate:i%2?2:-2},{clipPath:'inset(0% 0% 0% 0% round 18px)',rotate:0,duration:1.2,ease:'expo.out'})
+   .from(inner,{scale:1.25,y:40,duration:1.4,ease:'expo.out'},0)
+   .from(h,{x:-40,opacity:0,duration:.9,ease:'expo.out'},.25).from(rest,{y:24,opacity:0,duration:.8,ease:'expo.out',stagger:.07},.35);
+ if(inner)G.to(inner,{y:-30,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}})});
+ G.utils.toArray('.tl .r').forEach((r,i)=>G.from(r,{x:i%2?60:-60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:r,start:'top 88%'}}));
+ G.utils.toArray('#nums .g>div').forEach((d,i)=>G.from(d,{y:50,opacity:0,scale:.9,duration:1,ease:'back.out(1.6)',delay:(i%2)*.12,scrollTrigger:{trigger:d,start:'top 90%'}}));
+});
 
 /* in-card micro animations */
 
@@ -593,7 +609,7 @@ G.to('.tix',{rotate:4,duration:3,ease:'sine.inOut',yoyo:true,repeat:-1});
 $$('#nums .n').forEach(n=>{const to=+n.dataset.to,suf=n.dataset.suf||'',o={v:0};ST.create({trigger:n,start:'top 85%',once:true,onEnter:()=>G.to(o,{v:to,duration:2.2,ease:'expo.out',onUpdate:()=>n.textContent=Math.round(o.v).toLocaleString('en-IN')+suf})});n.textContent='0'+suf});
 
 /* services stack: scale back older cards */
-mm.add('(min-width:801px)',()=>{const sv=$$('.svc');sv.forEach((c,i)=>{if(i===sv.length-1)return;G.to(c,{scale:.95,filter:'brightness(.97)',ease:'none',scrollTrigger:{trigger:sv[i+1],start:'top 80%',end:'top 30%',scrub:true}})})});
+mm.add('all',()=>{const sv=$$('.svc');sv.forEach((c,i)=>{if(i===sv.length-1)return;G.to(c,{scale:.94,transformOrigin:'50% 0%',ease:'none',scrollTrigger:{trigger:sv[i+1],start:'top 80%',end:'top 30%',scrub:true}})})});
 
 /* marquees driven by scroll velocity */
 const mq=[[$('#mq1'),-1],[$('#mq2'),1]].map(([el,dir])=>({el,dir,x:dir>0?-50:0}));
@@ -656,10 +672,20 @@ $('#snd').addEventListener('click',()=>setSound(!SND.on));
 const lT=$('#liqT'),lD=$('#liqD');let lEl=null,lS=0,lTg=0,lRun=false,lLast=[0,0];
 const lLoop=()=>{lS+=(lTg-lS)*.08;const t=performance.now()/1000;lD.setAttribute('scale',lS.toFixed(2));lT.setAttribute('baseFrequency',`${(.008+Math.sin(t*.7)*.003).toFixed(4)} ${(.03+Math.cos(t*.9)*.008).toFixed(4)}`);
  if(lTg===0&&lS<.4){lD.setAttribute('scale',0);if(lEl)lEl.style.filter='';lEl=null;lRun=false;return}requestAnimationFrame(lLoop)};
+window.__ripple=c=>{const img=c.querySelector('.br img');if(!img||RM)return;if(lEl&&lEl!==img)lEl.style.filter='';lEl=img;img.style.filter='url(#liq)';lTg=34;if(!lRun){lRun=true;lLoop()}setTimeout(()=>{if(lEl===img)lTg=0},650)};
 if(!RM)$$('.card .br img,.me img').forEach(img=>{const host=img.closest('.card')||img.closest('.me');
  host.addEventListener('pointerenter',e=>{if(lEl&&lEl!==img)lEl.style.filter='';lEl=img;img.style.filter='url(#liq)';lTg=26;lLast=[e.clientX,e.clientY];if(!lRun){lRun=true;lLoop()}});
  host.addEventListener('pointermove',e=>{const sp=Math.hypot(e.clientX-lLast[0],e.clientY-lLast[1]);lLast=[e.clientX,e.clientY];lTg=Math.min(60,14+sp*1.4)});
  host.addEventListener('pointerleave',()=>{lTg=0})});
+
+/* mobile menu */
+const mmEl=$('#mm'),mb=$('#mb');let mOpen=false;
+const setMenu=o=>{mOpen=o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';mmEl.setAttribute('aria-hidden',!o);
+ if(o){lenis?.stop();G.set(mmEl,{visibility:'visible'});G.to(mmEl,{clipPath:'circle(150% at 92% 4%)',duration:.9,ease:'expo.inOut'});G.fromTo('#mm>a span,#mm>button span',{yPercent:110},{yPercent:0,duration:.9,ease:'expo.out',stagger:.06,delay:.25});G.fromTo('#mm .ms',{opacity:0,y:20},{opacity:1,y:0,delay:.6,duration:.6});try{navigator.vibrate?.(15)}catch(_){}}
+ else{G.to(mmEl,{clipPath:'circle(0% at 92% 4%)',duration:.7,ease:'expo.inOut',onComplete:()=>G.set(mmEl,{visibility:'hidden'})});lenis?.start()}};
+mb.addEventListener('click',()=>setMenu(!mOpen));
+$$('#mm a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setMenu(false),{capture:true}));
+$('#mmT').addEventListener('click',()=>{setMenu(false);setTimeout(()=>openTerm(),500)});
 
 /* terminal */
 const term=$('#term'),tout=$('#tout'),tin=$('#tin');const hist=[];let hi=0;
@@ -777,14 +803,18 @@ if(window.THREE&&cv){
  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pts.position.x=w<700?0:.9;pts.position.y=w<700?.55:.25};
  const ro=new ResizeObserver(fit);ro.observe(cv);fit();
  const tm=new THREE.Vector2();addEventListener('pointermove',e=>{tm.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))});
+ $('#top').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=hb.getBoundingClientRect();strike(false,e.clientX-r.left,e.clientY-r.top);window.__thunder?.(false,.7)});
+ const tilt=e=>{if(e.gamma==null)return;tm.set(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))};
+ if(matchMedia('(pointer:coarse)').matches){if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){addEventListener('touchend',()=>DeviceOrientationEvent.requestPermission().then(p=>p==='granted'&&addEventListener('deviceorientation',tilt)).catch(()=>{}),{once:true})}else addEventListener('deviceorientation',tilt)}
  let vis=true;const io=new IntersectionObserver(([e])=>vis=e.isIntersecting);io.observe(cv);
  const t0=performance.now();
  /* lightning inside the storm cloud */
  const hb=$('#hb'),hx=hb.getContext('2d');let fT=-9,fB=null,last=0;
  const hfit=()=>{const D=Math.min(devicePixelRatio,2);hb.width=hb.clientWidth*D;hb.height=hb.clientHeight*D;hx.setTransform(D,0,0,D,0,0)};new ResizeObserver(hfit).observe(hb);hfit();
- const strike=(big)=>{const now=performance.now()/1000;if(now-last<1.2&&!big)return;last=now;fT=now;
+ const strike=(big,px,py)=>{const now=performance.now()/1000;if(now-last<(px!=null?.35:1.2)&&!big)return;last=now;fT=now;
   const w=hb.clientWidth,h=hb.clientHeight,cx=w<700?w/2:w/2+w*.16,cy=w<700?h*.32:h*.44,r=Math.min(w,h)*.34;const a=Math.random()*Math.PI*2;
-  fB=window.__bolt(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9-r*.4,cx+(Math.random()-.5)*r*.6,cy+(Math.random()-.2)*r*.5,r*.7);
+  fB=px!=null?window.__bolt(px+(Math.random()-.5)*w*.3,-10,px,py,Math.min(w,h)*.45):window.__bolt(cx+Math.cos(a)*r*.9,cy+Math.sin(a)*r*.9-r*.4,cx+(Math.random()-.5)*r*.6,cy+(Math.random()-.2)*r*.5,r*.7);
+  if((big||px!=null)&&navigator.vibrate)try{navigator.vibrate(big?[30,40,60]:25)}catch(_){}
   window.__thunder?.(big);if(big){const f=$('#fl');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .9s';f.style.opacity=0})}};
  window.__flash=strike;
  let nx=performance.now()/1000+4;let pm=0,px=0,py=0;addEventListener('pointermove',e=>{pm+=Math.hypot(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY});
